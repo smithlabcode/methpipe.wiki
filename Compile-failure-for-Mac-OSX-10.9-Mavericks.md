@@ -5,11 +5,13 @@ In Mavericks, methpipe might not be compiled with the following error:
 This error can be temporarily solved by commenting out a few functions types in `methpipe/src/samtools/bgzf.c` according to [this page](http://ugene.unipro.ru/forum/YaBB.pl?num=1247494150).
 
 Starting from Line 75:
-> /\*inline\*/ void packInt16(uint8_t* buffer, uint16_t value)
-
-> /\*inline\*/ int unpackInt16(const uint8_t* buffer)
-
-> /\*inline\*/ void packInt32(uint8_t* buffer, uint32_t value)
+```C++
+/*inline*/ void packInt16(uint8_t* buffer, uint16_t value)
+...
+/*inline*/ int unpackInt16(const uint8_t* buffer)
+...
+/*inline*/ void packInt32(uint8_t* buffer, uint32_t value)
+```
 
 Then the compile should work without error.
 
