@@ -42,9 +42,10 @@ if ($8==$2 && $9==$3) {split($4, a, ":"); print a[1],a[2],a[2]+1,"+", $7,$8,$8+1
 ```
 * Keep one entry from duplicated sites and remove temporary files
 ```
-LC_ALL=C sort -k5,5 -k6,6g -u TMP_CPG_MAP  |  \
-LC_ALL=C sort -k1,1 -k2,2g -u  /dev/stdin -o ${cpgmap}
+export LC_ALL=C;
+sort -k5,5 -k6,6g -u TMP_CPG_MAP  | sort -k1,1 -k2,2g -u  /dev/stdin > old_cpg.over_new_cpg.map
 rm TMP* UNMAPPED 
+cpgmap=old_cpg.over_new_cpg.map
 ```
-
+Your CpG map file should be named with the old and new assemblies.
 
